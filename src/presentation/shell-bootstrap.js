@@ -21,14 +21,17 @@ export function initPresentationShell(seedData = SEED_PREVIEW_DATA) {
     viewSections: document.querySelectorAll('main section[data-view]')
   });
 
+  if (seedData?.venue) {
+    const brandTitle = document.querySelector('.app-brand__title');
+    const brandMeta = document.querySelector('.app-brand__meta');
+    if (brandTitle) {
+      brandTitle.textContent = seedData.venue.name;
+    }
+    if (brandMeta) {
+      brandMeta.textContent = `Zona: ${seedData.venue.timezone} · Moneda: ${seedData.venue.currency} (Bs) · Datos de muestra configurables`;
+    }
+  }
+
   initAvailabilityView({ seedData });
   renderSeedShellViews(seedData);
-}
-
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initPresentationShell());
-  } else {
-    initPresentationShell();
-  }
 }
