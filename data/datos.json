@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "isDemoSeed": true,
+  "meta": {
+    "note": "Datos ficticios demostrativos y configurables. No representan tarifas ni políticas definitivas de un predio real.",
+    "generatedAt": "2026-12-09T14:00:00-04:00"
+  },
+  "venue": {
+    "id": "venue-el-alto-demo",
+    "name": "Complejo Deportivo El Alto (Demo)",
+    "timezone": "America/La_Paz",
+    "currency": "BOB",
+    "advancePercentage": 30,
+    "businessHours": {
+      "openTime": "07:00",
+      "closeTime": "23:00"
+    },
+    "defaultSlotDurationMinutes": 60
+  },
+  "sports": [
+    {
+      "id": "sport-f7",
+      "name": "Fútbol 7",
+      "description": "Modalidad de 7 jugadores por equipo en césped sintético.",
+      "defaultBallType": "Balón N° 5 (fútbol campo/sintético)"
+    },
+    {
+      "id": "sport-futsal",
+      "name": "Futsal",
+      "description": "Fútbol de salón de 5 jugadores por equipo.",
+      "defaultBallType": "Balón N° 4 de bajo rebote"
+    },
+    {
+      "id": "sport-voley",
+      "name": "Vóley",
+      "description": "Vóleibol de 6 jugadores por equipo en cancha reglamentaria.",
+      "defaultBallType": "Balón oficial de vóley N° 5"
+    }
+  ],
+  "courts": [
+    {
+      "id": "court-1",
+      "name": "Cancha Polifuncional 1",
+      "active": true,
+      "surface": "Césped sintético",
+      "description": "Cancha descubierta con iluminación LED para fútbol 7 y futsal.",
+      "capacity": 14,
+      "sportIds": ["sport-f7", "sport-futsal"],
+      "openingHours": {
+        "openTime": "07:00",
+        "closeTime": "23:00"
+      }
+    },
+    {
+      "id": "court-2",
+      "name": "Cancha Techada 2",
+      "active": true,
+      "surface": "Piso deportivo liso",
+      "description": "Cancha techada polifuncional habilitada para futsal y vóley.",
+      "capacity": 12,
+      "sportIds": ["sport-futsal", "sport-voley"],
+      "openingHours": {
+        "openTime": "08:00",
+        "closeTime": "22:00"
+      }
+    },
+    {
+      "id": "court-3",
+      "name": "Cancha Sintética 3",
+      "active": true,
+      "surface": "Césped sintético",
+      "description": "Cancha amplia con malla olímpica exclusiva para fútbol 7.",
+      "capacity": 14,
+      "sportIds": ["sport-f7"],
+      "openingHours": {
+        "openTime": "07:00",
+        "closeTime": "23:00"
+      }
+    }
+  ],
+  "usageRules": [
+    {
+      "id": "rule-surface-sintetico",
+      "courtId": null,
+      "sportId": null,
+      "surface": "Césped sintético",
+      "allowedFootwear": "Tenis de goma o multitaco (prohibidos pupos metálicos).",
+      "maxCapacity": 14,
+      "ballType": "Balón N° 5 o N° 4 según modalidad.",
+      "notes": "Prohibido ingresar con bebidas alcohólicas o fumar dentro del campo.",
+      "mandatoryAcceptance": true,
+      "version": 1
+    },
+    {
+      "id": "rule-surface-liso-voley",
+      "courtId": "court-2",
+      "sportId": "sport-voley",
+      "surface": "Piso deportivo liso",
+      "allowedFootwear": "Zapatilla deportiva limpia de suela lisa (no marca piso).",
+      "maxCapacity": 12,
+      "ballType": "Balón oficial de vóley N° 5.",
+      "notes": "Presentarse 10 minutos antes para armado/revisión de red.",
+      "mandatoryAcceptance": true,
+      "version": 1
+    },
+    {
+      "id": "rule-surface-liso-futsal",
+      "courtId": "court-2",
+      "sportId": "sport-futsal",
+      "surface": "Piso deportivo liso",
+      "allowedFootwear": "Zapatilla de futsal suela plana de goma.",
+      "maxCapacity": 12,
+      "ballType": "Balón N° 4 de bajo rebote.",
+      "notes": "Cuidar luminaria y evitar colgarse de los arcos.",
+      "mandatoryAcceptance": true,
+      "version": 1
+    }
+  ],
+  "pricingRules": [
+    {
+      "id": "price-c1-day",
+      "courtId": "court-1",
+      "sportId": null,
+      "type": "DAY",
+      "startTime": "07:00",
+      "endTime": "18:00",
+      "priceMinor": 8000,
+      "validFrom": "2026-01-01",
+      "validUntil": "2026-12-31",
+      "priority": 1,
+      "active": true
+    },
+    {
+      "id": "price-c1-night",
+      "courtId": "court-1",
+      "sportId": null,
+      "type": "NIGHT",
+      "startTime": "18:00",
+      "endTime": "23:00",
+      "priceMinor": 12000,
+      "validFrom": "2026-01-01",
+      "validUntil": "2026-12-31",
+      "priority": 1,
+      "active": true
+    },
+    {
+      "id": "price-c2-voley-promo",
+      "courtId": "court-2",
+      "sportId": "sport-voley",
+      "type": "PROMOTIONAL",
+      "startTime": "08:00",
+      "endTime": "14:00",
+      "priceMinor": 5500,
+      "validFrom": "2026-01-01",
+      "validUntil": "2026-12-31",
+      "priority": 10,
+      "active": true
+    },
+    {
+      "id": "price-c2-day",
+      "courtId": "court-2",
+      "sportId": null,
+      "type": "DAY",
+      "startTime": "08:00",
+      "endTime": "18:00",
+      "priceMinor": 7000,
+      "validFrom": "2026-01-01",
+      "validUntil": "2026-12-31",
+      "priority": 1,
+      "active": true
+    },
+    {
+      "id": "price-c2-night",
+      "courtId": "court-2",
+      "sportId": null,
+      "type": "NIGHT",
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "priceMinor": 10000,
+      "validFrom": "2026-01-01",
+      "validUntil": "2026-12-31",
+      "priority": 1,
+      "active": true
+    },
+    {
+      "id": "price-c3-day",
+      "courtId": "court-3",
+      "sportId": "sport-f7",
+      "type": "DAY",
+      "startTime": "07:00",
+      "endTime": "18:00",
+      "priceMinor": 8500,
+      "validFrom": "2026-01-01",
+      "validUntil": "2026-12-31",
+      "priority": 1,
+      "active": true
+    },
+    {
+      "id": "price-c3-night",
+      "courtId": "court-3",
+      "sportId": "sport-f7",
+      "type": "NIGHT",
+      "startTime": "18:00",
+      "endTime": "23:00",
+      "priceMinor": 13000,
+      "validFrom": "2026-01-01",
+      "validUntil": "2026-12-31",
+      "priority": 1,
+      "active": true
+    }
+  ],
+  "reservations": [
+    {
+      "id": "res-demo-1",
+      "courtId": "court-1",
+      "sportId": "sport-f7",
+      "date": "2026-12-10",
+      "startTime": "19:00",
+      "endTime": "20:00",
+      "customer": {
+        "name": "Equipo Demo Los Andes",
+        "phone": "70000001"
+      },
+      "status": "CONFIRMED",
+      "totalMinor": 12000,
+      "advanceRequiredMinor": 3600,
+      "paidMinor": 3600,
+      "paymentStatus": "ADVANCE_PARTIAL",
+      "acceptedRuleIds": ["rule-surface-sintetico"],
+      "acceptedRuleVersions": {
+        "rule-surface-sintetico": 1
+      },
+      "acceptedAt": "2026-12-09T10:00:00-04:00",
+      "notes": "Reserva demo con anticipo registrado.",
+      "createdAt": "2026-12-09T10:00:00-04:00",
+      "updatedAt": "2026-12-09T10:00:00-04:00"
+    },
+    {
+      "id": "res-demo-2",
+      "courtId": "court-2",
+      "sportId": "sport-voley",
+      "date": "2026-12-10",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "customer": {
+        "name": "Club Demo Illimani",
+        "phone": "70000002"
+      },
+      "status": "PENDING",
+      "totalMinor": 10000,
+      "advanceRequiredMinor": 3000,
+      "paidMinor": 0,
+      "paymentStatus": "UNPAID",
+      "acceptedRuleIds": ["rule-surface-liso-voley"],
+      "acceptedRuleVersions": {
+        "rule-surface-liso-voley": 1
+      },
+      "acceptedAt": "2026-12-09T11:30:00-04:00",
+      "notes": "Reserva demo pendiente de seña.",
+      "createdAt": "2026-12-09T11:30:00-04:00",
+      "updatedAt": "2026-12-09T11:30:00-04:00"
+    }
+  ],
+  "recurringBookings": [
+    {
+      "id": "rec-demo-1",
+      "courtId": "court-3",
+      "sportId": "sport-f7",
+      "weekday": 4,
+      "startTime": "20:00",
+      "endTime": "21:00",
+      "validFrom": "2026-12-01",
+      "validUntil": "2027-03-31",
+      "customer": {
+        "name": "Liga Demo Jueves",
+        "phone": "70000003"
+      },
+      "active": true,
+      "exceptions": []
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-demo-1",
+      "courtId": "court-1",
+      "date": "2026-12-10",
+      "startTime": "14:00",
+      "endTime": "15:00",
+      "reason": "MAINTENANCE",
+      "description": "Cepillado preventivo de césped sintético (demo).",
+      "createdAt": "2026-12-09T09:00:00-04:00"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-demo-1",
+      "reservationId": "res-demo-1",
+      "amountMinor": 3600,
+      "method": "QR",
+      "paidAt": "2026-12-09T10:05:00-04:00",
+      "note": "Registro manual de seña demo."
+    }
+  ]
+}
