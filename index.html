@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva de Canchas — El Alto | Shell Fase 0</title>
+  <meta
+    name="description"
+    content="Sistema web frontend para la gestión y reserva de canchas deportivas privadas en El Alto."
+  >
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components/nav.css">
+  <link rel="stylesheet" href="./css/components/badges.css">
+  <link rel="stylesheet" href="./css/components/cards.css">
+  <link rel="stylesheet" href="./css/components/controls.css">
+  <link rel="stylesheet" href="./css/components/grid.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="container app-header__inner">
+        <div class="app-brand">
+          <div class="app-brand__title-row">
+            <span class="app-brand__title">Complejo Deportivo El Alto</span>
+            <span class="badge badge--phase">Fase 0 · Shell UI</span>
+          </div>
+          <p class="app-brand__meta">
+            Zona: America/La_Paz · Moneda: BOB (Bs) · Datos de muestra configurables
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle-btn"
+          aria-expanded="false"
+          aria-controls="nav-principal"
+        >
+          Menú
+        </button>
+
+        <nav id="nav-principal" class="app-nav" aria-label="Navegación principal">
+          <ul class="app-nav__list">
+            <li>
+              <a class="app-nav__link" href="#disponibilidad" data-route="disponibilidad" aria-current="page">
+                Disponibilidad
+              </a>
+            </li>
+            <li>
+              <a class="app-nav__link" href="#canchas" data-route="canchas">
+                Canchas
+              </a>
+            </li>
+            <li>
+              <a class="app-nav__link" href="#reservas" data-route="reservas">
+                Reservas y pagos
+              </a>
+            </li>
+            <li>
+              <a class="app-nav__link" href="#administracion" data-route="administracion">
+                Administración
+              </a>
+            </li>
+            <li>
+              <a class="app-nav__link" href="#reportes" data-route="reportes">
+                Reportes
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="app-main" tabindex="-1">
+      <div class="container app-main__stack">
+        <aside class="callout" aria-label="Aviso de alcance de Fase 0">
+          <p class="callout__title">Entorno de demostración local (Fase 0)</p>
+          <p>
+            Esta versión muestra la navegación base y la grilla semilla con datos ficticios.
+            El flujo interactivo de reserva, persistencia en <code>localStorage</code> y validaciones
+            de negocio se habilitarán a partir de la Fase 1. No existe sincronización multiusuario
+            entre navegadores ni dispositivos.
+          </p>
+        </aside>
+
+        <!-- Vista 1: Disponibilidad y grilla horaria semilla -->
+        <section
+          id="view-disponibilidad"
+          class="view-section"
+          data-view="disponibilidad"
+          aria-labelledby="heading-disponibilidad"
+        >
+          <header class="view-header">
+            <div>
+              <h1 id="heading-disponibilidad" class="view-header__title">
+                Disponibilidad diaria de canchas
+              </h1>
+              <p class="view-header__subtitle">
+                Vista previa de intervalos horarios semiabiertos <code>[inicio, fin)</code> para el
+                jueves 10 de diciembre de 2026 (datos semilla de referencia).
+              </p>
+            </div>
+            <button type="button" class="btn btn--primary" disabled aria-describedby="nota-reserva-fase1">
+              Nueva reserva (Fase 1)
+            </button>
+          </header>
+          <p id="nota-reserva-fase1" class="sr-only">
+            La creación de reservas con aceptación obligatoria de normas se habilitará en Fase 1.
+          </p>
+
+          <form class="toolbar" id="availability-filters" aria-label="Filtros visuales de grilla semilla">
+            <div class="field">
+              <label class="field__label" for="filter-date">Fecha de consulta</label>
+              <input
+                class="field__control"
+                id="filter-date"
+                name="date"
+                type="date"
+                value="2026-12-10"
+                readonly
+                aria-describedby="filter-date-help"
+              >
+              <span id="filter-date-help" class="field__help">Fecha fija de muestra en Fase 0</span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="filter-court">Cancha</label>
+              <select class="field__control" id="filter-court" name="court">
+                <option value="all">Todas las canchas (3)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="filter-status">Resaltar estado</label>
+              <select class="field__control" id="filter-status" name="status">
+                <option value="all">Todos los estados</option>
+                <option value="LIBRE">Libre</option>
+                <option value="RESERVADO">Reservado</option>
+                <option value="BLOQUEADO">Bloqueado</option>
+                <option value="FIJO">Fijo</option>
+              </select>
+            </div>
+          </form>
+
+          <section class="schedule-legend" aria-label="Leyenda de estados de la grilla">
+            <h2 class="schedule-legend__title">Leyenda:</h2>
+            <ul class="schedule-legend__items">
+              <li><span class="badge status-badge--libre">Libre</span></li>
+              <li><span class="badge status-badge--reservado">Reservado</span></li>
+              <li><span class="badge status-badge--bloqueado">Bloqueado</span></li>
+              <li><span class="badge status-badge--fijo">Fijo</span></li>
+              <li><span class="badge badge--neutral">Cerrado</span></li>
+            </ul>
+          </section>
+
+          <div class="availability-layout">
+            <div id="schedule-grid-container" class="grid-scroll" aria-live="polite">
+              <p class="muted-text">Cargando grilla semilla…</p>
+            </div>
+
+            <aside class="card" aria-labelledby="heading-slot-detail">
+              <div class="card__header">
+                <h2 id="heading-slot-detail" class="card__title">Detalle de franja</h2>
+                <span class="badge badge--neutral">Vista previa</span>
+              </div>
+              <div class="card__body" id="slot-detail-body" aria-live="polite">
+                <p class="muted-text">
+                  Selecciona cualquier franja de la grilla (con clic o teclado) para inspeccionar
+                  su estado, cancha y modalidad de referencia.
+                </p>
+              </div>
+              <div class="card__footer">
+                En Fase 1, antes de confirmar una reserva se mostrarán calzado permitido, aforo
+                máximo, balón y aceptación obligatoria de normas.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Vista 2: Canchas polifuncionales y modalidades -->
+        <section
+          id="view-canchas"
+          class="view-section"
+          data-view="canchas"
+          aria-labelledby="heading-canchas"
+          hidden
+        >
+          <header class="view-header">
+            <div>
+              <h1 id="heading-canchas" class="view-header__title">
+                Canchas polifuncionales y modalidades
+              </h1>
+              <p class="view-header__subtitle">
+                Catálogo semilla ilustrativo de canchas, superficies y deportes habilitados.
+                El alta, edición y desactivación se implementarán en Fase 1.
+              </p>
+            </div>
+          </header>
+
+          <div id="courts-cards-container" class="cards-grid"></div>
+        </section>
+
+        <!-- Vista 3: Reservas y pagos -->
+        <section
+          id="view-reservas"
+          class="view-section"
+          data-view="reservas"
+          aria-labelledby="heading-reservas"
+          hidden
+        >
+          <header class="view-header">
+            <div>
+              <h1 id="heading-reservas" class="view-header__title">
+                Reservas y control de pagos
+              </h1>
+              <p class="view-header__subtitle">
+                Muestra la separación entre el estado de la reserva y el estado de pago en BOB (Bs).
+                Los pagos por QR o transferencia se registran manualmente en Fase 1.
+              </p>
+            </div>
+          </header>
+
+          <div id="reservations-cards-container" class="cards-grid"></div>
+        </section>
+
+        <!-- Vista 4: Administración, reglas y bloqueos -->
+        <section
+          id="view-administracion"
+          class="view-section"
+          data-view="administracion"
+          aria-labelledby="heading-administracion"
+          hidden
+        >
+          <header class="view-header">
+            <div>
+              <h1 id="heading-administracion" class="view-header__title">
+                Administración del predio
+              </h1>
+              <p class="view-header__subtitle">
+                Estructura modular preparada para configurar tarifas, anticipo, reglas de uso,
+                bloqueos y respaldo JSON en fases siguientes.
+              </p>
+            </div>
+          </header>
+
+          <aside class="callout callout--warn" aria-label="Nota sobre modo local">
+            <p class="callout__title">Modo administrador local</p>
+            <p>
+              Esta aplicación no implementa autenticación segura ni roles de servidor.
+              La configuración administrativa opera únicamente en el navegador actual.
+            </p>
+          </aside>
+
+          <div class="cards-grid">
+            <article class="card">
+              <div class="card__header">
+                <h2 class="card__title">Tarifas y anticipo (BOB)</h2>
+                <span class="badge badge--neutral">Fase 1</span>
+              </div>
+              <div class="card__body">
+                <p class="muted-text">
+                  Tarifas diurnas, nocturnas y promocionales configurables por cancha y modalidad,
+                  más porcentaje de anticipo editable (valor demo: 30%).
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__header">
+                <h2 class="card__title">Normas de uso por superficie</h2>
+                <span class="badge badge--neutral">Fase 1</span>
+              </div>
+              <div class="card__body">
+                <p class="muted-text">
+                  Configuración de calzado permitido, aforo máximo y tipo de balón con aceptación
+                  obligatoria antes de confirmar cada reserva.
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__header">
+                <h2 class="card__title">Bloqueos y turnos fijos</h2>
+                <span class="badge badge--neutral">Fase 1–2</span>
+              </div>
+              <div class="card__body">
+                <p class="muted-text">
+                  Bloqueos por mantenimiento, lluvia, granizo o frío intenso, y gestión de turnos
+                  fijos semanales con excepciones.
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__header">
+                <h2 class="card__title">Respaldo JSON</h2>
+                <span class="badge badge--neutral">Fase 1</span>
+              </div>
+              <div class="card__body">
+                <p class="muted-text">
+                  Exportación e importación atómica en JSON con validación previa de esquema,
+                  identificadores únicos y conflictos antes de reemplazar datos vigentes.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Vista 5: Reportes -->
+        <section
+          id="view-reportes"
+          class="view-section"
+          data-view="reportes"
+          aria-labelledby="heading-reportes"
+          hidden
+        >
+          <header class="view-header">
+            <div>
+              <h1 id="heading-reportes" class="view-header__title">
+                Reportes operativos y financieros
+              </h1>
+              <p class="view-header__subtitle">
+                Panel base de indicadores. Los cálculos dinámicos sobre reservas y pagos reales
+                se habilitarán en Fase 1 y Fase 3.
+              </p>
+            </div>
+          </header>
+
+          <div class="cards-grid">
+            <article class="card">
+              <div class="card__header">
+                <h2 class="card__title">Ocupación diaria</h2>
+                <span class="badge badge--neutral">Pendiente Fase 1</span>
+              </div>
+              <div class="card__body">
+                <p class="kpi-value">-- %</p>
+                <p class="muted-text">
+                  Porcentaje de franjas ocupadas por reservas activas, turnos fijos y bloqueos.
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__header">
+                <h2 class="card__title">Ingresos cobrados</h2>
+                <span class="badge badge--neutral">Pendiente Fase 1</span>
+              </div>
+              <div class="card__body">
+                <p class="kpi-value">Bs --.--</p>
+                <p class="muted-text">
+                  Total recaudado manualmente en efectivo, transferencia o QR.
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__header">
+                <h2 class="card__title">Saldos por cobrar</h2>
+                <span class="badge badge--neutral">Pendiente Fase 1</span>
+              </div>
+              <div class="card__body">
+                <p class="kpi-value">Bs --.--</p>
+                <p class="muted-text">
+                  Diferencia entre total de reservas activas y pagos registrados.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container app-footer__inner">
+        <p>
+          Sistema Web de Reserva de Canchas · Predios deportivos privados de El Alto · Stack 100%
+          frontend (HTML5, CSS3, ES Modules).
+        </p>
+        <p>
+          Limitación: persistencia local en este navegador; no sincroniza dispositivos ni verifica
+          transferencias bancarias.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/presentation/shell-bootstrap.js"></script>
+</body>
+</html>
