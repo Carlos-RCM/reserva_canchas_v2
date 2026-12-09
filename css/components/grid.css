@@ -1,0 +1,163 @@
+/*
+ * Schedule Grid & Legend Component — Grilla horaria Libre/Reservado/Bloqueado/Fijo
+ */
+
+.schedule-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.schedule-legend__title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.schedule-legend__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.grid-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.schedule-table {
+  width: 100%;
+  min-width: 38rem;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.schedule-table th,
+.schedule-table td {
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-2);
+  vertical-align: middle;
+}
+
+.schedule-table th:last-child,
+.schedule-table td:last-child {
+  border-right: 0;
+}
+
+.schedule-table tbody tr:last-child th,
+.schedule-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.schedule-table thead th {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-header-bg);
+  font-weight: 700;
+  text-align: left;
+  padding: var(--space-3);
+  position: sticky;
+  top: 0;
+}
+
+.schedule-table__court-meta {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.schedule-table__hour {
+  width: 7.5rem;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background-color: #fafbfc;
+  color: var(--color-text);
+  text-align: left;
+  padding-inline: var(--space-3);
+}
+
+.slot-btn {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  text-align: left;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.slot-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.slot-btn.is-selected {
+  outline: 2px solid #0f2336;
+  outline-offset: 1px;
+  box-shadow: var(--focus-ring);
+}
+
+.slot-btn__state {
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.slot-btn__detail {
+  font-size: var(--text-xs);
+  opacity: 0.92;
+}
+
+.slot-btn--libre {
+  background-color: var(--state-libre-bg);
+  border-color: var(--state-libre-border);
+  color: var(--state-libre-text);
+}
+
+.slot-btn--reservado {
+  background-color: var(--state-reservado-bg);
+  border-color: var(--state-reservado-border);
+  color: var(--state-reservado-text);
+}
+
+.slot-btn--bloqueado {
+  background-color: var(--state-bloqueado-bg);
+  border-color: var(--state-bloqueado-border);
+  border-style: dashed;
+  color: var(--state-bloqueado-text);
+}
+
+.slot-btn--fijo {
+  background-color: var(--state-fijo-bg);
+  border-color: var(--state-fijo-border);
+  border-left-width: 5px;
+  color: var(--state-fijo-text);
+}
+
+.slot-btn--cerrado {
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.slot-btn--dimmed {
+  opacity: 0.35;
+}
